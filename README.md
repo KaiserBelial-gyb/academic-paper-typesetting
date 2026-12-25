@@ -2,6 +2,8 @@
 
 > 中文学术论文 / 数学建模 / 课程设计 / 实验报告 **一键排版、出版级矢量可视化、封面合并与原生 `.docx` 导出**通用 Agent Skill。
 
+> **交流与反馈**：欢迎大家加入 QQ 群 **`306324521`** 一起交流排版技巧、模型写作与工具使用经验！
+
 不绑定任何单一 AI 客户端——遵循通用 Agent Skill 目录规范（`SKILL.md` + `scripts/` + `references/` + `resources/`），支持 **Claude Code、Codex、Cursor、Windsurf、Trae、Cline、Antigravity、Gemini CLI**，也支持**不装 AI 客户端、纯命令行直接运行**。
 
 ---
@@ -114,6 +116,12 @@ academic-paper-typesetting/
     ├── paper_template/                  # 离线完整《论文模板》（含字体、降级补丁与 Word 参考样式）
     └── page_templates/                  # 独立成员分工单页 LaTeX 模板
 ```
+
+---
+
+## 交流社区
+
+欢迎大家加入 QQ 群：**`306324521`**，交流论文排版、数学建模可视化、模板定制与使用问题反馈。
 
 ---
 
