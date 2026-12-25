@@ -1,0 +1,67 @@
+% !TEX program = xelatex
+% 独立《成员分工说明》单页模板（可直接编译后通过 scripts/cover_and_merge.py 插入任意论文 PDF 指定位置并自动重排页码）
+\documentclass[a4paper,12pt]{article}
+\usepackage[a4paper,margin=25mm,footskip=12mm,nohead]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{indentfirst}
+
+\setmainfont{Times New Roman}
+\IfFileExists{fonts/simsun.ttc}{%
+  \setCJKmainfont[Path=fonts/,FontIndex=0,AutoFakeBold=1.5]{simsun.ttc}
+  \setCJKsansfont[Path=fonts/,BoldFont=simhei.ttf]{simhei.ttf}
+}{%
+  \setCJKmainfont[AutoFakeBold=1.5]{SimSun}
+  \setCJKsansfont{SimHei}
+}
+
+\setlength{\parindent}{2em}
+\renewcommand{\baselinestretch}{1.18}
+\setcounter{page}{1} % 编译前按插入页码修改，或由脚本自动设置
+
+\begin{document}
+
+\begin{center}
+  {\sffamily\fontsize{14pt}{20pt}\selectfont 成员分工说明}
+\end{center}
+
+\vspace{6pt}
+
+本研究由成员甲与成员乙共同合作完成。在整个建模、编程求解与论文撰写过程中，成员之间紧密配合、定期复核，各项中间数据、模型参数与图表结果均经交叉校验，确保全篇逻辑连贯、数据口径一致。具体分工如下表所示。
+
+\vspace{8pt}
+
+\renewcommand{\arraystretch}{1.26}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\centering\arraybackslash}m{1.6cm}>{\centering\arraybackslash}m{2.8cm}>{\raggedright\arraybackslash}m{9.0cm}>{\centering\arraybackslash}m{1.3cm}@{}}
+\toprule
+成员 & 角色定位 & 主要承担任务 & 占比 \\
+\midrule
+\textbf{成员甲} &
+数学建模与\newline 核心算法负责 &
+\textbf{1.\ 文献调研与模型构建：}负责赛题破题、总体分析框架设计、假设提出及核心数学模型推导。\newline
+\textbf{2.\ 数值求解与代码实现：}负责数据清洗、算法编写与参数标定，完成敏感性及稳健性检验。 &
+50\% \\
+\midrule
+\textbf{成员乙} &
+数据分析与\newline 论文统稿负责 &
+\textbf{1.\ 实证分析与可视化：}负责实验仿真、结果交叉检验及全部学术矢量图表绘制。\newline
+\textbf{2.\ 论文排版与材料汇总：}负责全文撰写润色、LaTeX/Word 排版规范化、参考文献与附录代码整理。 &
+50\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{10pt}
+
+\noindent\textbf{协作与质量复核说明：}
+
+\vspace{3pt}
+
+论文定稿前，团队成员对全部模型的输入数据、核心求解结果与图表标注进行了逐项交叉核验，确认全部程序可独立复现、正文数值与图表完全一致。
+
+\end{document}

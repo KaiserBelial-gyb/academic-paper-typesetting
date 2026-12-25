@@ -1,0 +1,131 @@
+% 浮动体。建议用 [!htbp]，需要阻止图表进入下一节时用 \FloatBarrier。
+\renewcommand{\textfraction}{.08}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\floatpagefraction}{.8}
+\setlength{\intextsep}{8bp}
+\setlength{\textfloatsep}{10bp}
+\setlength{\floatsep}{8bp}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg,.eps}
+\graphicspath{{figures/}{figure/}{pictures/}{picture/}{pic/}{pics/}{image/}{images/}}
+\DeclareCaptionLabelFormat{appendixlabel}{#1#2}
+\DeclareCaptionFont{modelcap}{\smalltext\heifont}
+\captionsetup{font=modelcap,justification=centering,labelsep=quad,skip=3bp}
+\captionsetup*[table]{position=top}
+\captionsetup*[figure]{position=bottom}
+\captionsetup*[longtable]{position=top,skip=3bp}
+\g@addto@macro\@floatboxreset{\smalltext\centering\renewcommand{\arraystretch}{1.2}}
+\setlength{\tabcolsep}{6bp}
+% 三线表沿用 booktabs 默认线宽，表头和数据均水平、垂直居中。
+% 优先使用 tabularray；精简 TeX Live 缺失 tabularray 时自动优雅降级，确保零报错编译。
+\newif\ifmcm@hastblr
+\IfFileExists{tabularray.sty}{\mcm@hastblrtrue}{\mcm@hastblrfalse}
+\ifmcm@hastblr
+  \RequirePackage{tabularray}
+  \UseTblrLibrary{booktabs}
+  \NewTblrTheme{paper}{%
+    \SetTblrStyle{caption,capcont}{font=\smalltext\heifont}
+    \DefTblrTemplate{caption-sep}{default}{\quad}
+    \DefTblrTemplate{conthead-text}{default}{（续）}
+    \DefTblrTemplate{contfoot-text}{default}{续下页}}
+  % 先按内容测宽。只有过宽时才给长列分配剩余空间，短列保留自然宽度。
+  % 有可选参数时按跨页表处理，第一行在每页重复。
+  \newsavebox{\mcm@naturalTable}
+  \newlength{\mcm@tableWidth}
+  \NewDocumentEnvironment{papertabular}{o +b}{%
+    \smalltext
+    \sbox{\mcm@naturalTable}{\begin{tblr}{columns={c,m}}#2\end{tblr}}%
+    \setlength{\mcm@tableWidth}{\wd\mcm@naturalTable}%
+    \IfNoValueTF{#1}{%
+      \ifdim\mcm@tableWidth>\linewidth
+        \begin{tblr}{columns={c,m,co=-1}}#2\end{tblr}%
+      \else
+        \usebox{\mcm@naturalTable}%
+      \fi
+    }{%
+      \ifdim\mcm@tableWidth>\linewidth\mcm@tableWidth=\linewidth\fi
+      \begin{longtblr}[theme=paper,headsep=3bp,presep=6bp,postsep=6bp,#1]
+        {width=\mcm@tableWidth,columns={c,m,co=-1},rowhead=1}
+        #2
+      \end{longtblr}%
+    }%
+  }{}
+\else
+  \ClassWarningNoLine{format}{tabularray.sty not found; papertabular falls back to standard booktabs/tabular}%
+  \NewDocumentEnvironment{papertabular}{o +b}{%
+    \smalltext
+    \begin{tabular}{@{}*{12}{c}@{}}#2\end{tabular}%
+  }{}
+\fi
+\setlength{\LTpre}{6bp}
+\setlength{\LTpost}{6bp}
+\AddToHook{env/longtable/begin}{\smalltext\renewcommand{\arraystretch}{1.2}}
+% 需要在正文直接使用 tabular 时，用 {\smalltext ...} 局部指定字号。
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\tikzset{
+  box/.style={rectangle,draw=black!78,line width=.55bp,minimum width=3.6cm,
+    minimum height=.82cm,inner sep=3bp,align=center},
+  arrow/.style={line width=.65bp,-{Stealth[length=2mm]}}}
+
+% 代码从随附文件读取。较长行自动折行，页边距内留出行号宽度。
+\renewcommand{\lstlistingname}{代码}
+% 参照 PyCharm Light。代码颜色独立于正文链接的 bwprint 选项。
+\definecolor{codeText}{HTML}{080808}
+\definecolor{codeKeyword}{HTML}{0033B3}
+\definecolor{codeBuiltin}{HTML}{000080}
+\definecolor{codeDefinition}{HTML}{00627A}
+\definecolor{codeString}{HTML}{067D17}
+\definecolor{codeComment}{HTML}{8C8C8C}
+\definecolor{codeNumber}{HTML}{1750EB}
+\lstdefinestyle{appendixcode}{
+ basicstyle=\smalltext\ttfamily\color{codeText},
+ numberstyle=\fontsize{9bp}{12bp}\selectfont\ttfamily\color{black!60},
+ keywordstyle=\color{codeKeyword},keywordstyle=[2]\color{codeBuiltin},
+ commentstyle=\color{codeComment},stringstyle=\color{codeString},
+ numbers=left,numbersep=9bp,xleftmargin=24bp,xrightmargin=2bp,
+ frame=tb,framerule=.5bp,rulecolor=\color{black!55},framesep=5bp,
+ showstringspaces=false,columns=fullflexible,keepspaces=true,breaklines=true,
+ breakatwhitespace=false,tabsize=4,captionpos=t,aboveskip=8bp,belowskip=8bp,
+ abovecaptionskip=6bp,belowcaptionskip=6bp}
+\lstset{style=appendixcode}
+% 仅在 Python 代码块内识别函数声明和数字，保留变量名中的数字。
+\lst@Key{pythoncolors}{false}{\lstKV@SetIf{#1}\ifmcm@pythoncolors}
+\lstdefinestyle{pythoncode}{
+ language=[3]Python,pythoncolors=true,
+ morekeywords=[2]{print,exec,NotImplementedError,ValueError,TypeError,RuntimeError,Exception}}
+\newif\ifmcm@afterdef
+\edef\mcm@defword{\detokenize{def}}
+\newcommand{\mcm@digit}[1]{%
+  \lst@ifletter \mcm@originalDigit{#1}%
+  \else \lst@ifmode \mcm@originalDigit{#1}%
+  \else \mcm@originalDigit{{\color{codeNumber}#1}}%
+  \fi\fi}
+\lst@AddToHook{Init}{%
+  \ifmcm@pythoncolors
+    \mcm@afterdeffalse
+    \let\mcm@originalDigit\lst@ProcessDigit
+    \let\lst@ProcessDigit\mcm@digit
+  \fi}
+\lst@AddToHook{Output}{%
+  \ifmcm@pythoncolors
+    \ifx\lst@currstyle\relax
+      \ifmcm@afterdef
+        \def\lst@thestyle{\color{codeDefinition}}\mcm@afterdeffalse
+      \else
+        \edef\mcm@word{\the\lst@token}%
+        \ifx\mcm@word\mcm@defword\mcm@afterdeftrue\fi
+      \fi
+    \fi
+  \fi}
+\lstnewenvironment{tcode}{\lstset{language=TeX,numbers=none,xleftmargin=5bp}}{}
+\crefname{equation}{式}{式}
+\crefformat{equation}{式~#2{\mcm@tagfont(#1)}#3}
+\crefname{section}{节}{节}
+\crefname{subsection}{节}{节}
+\crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\crefname{theorem}{定理}{定理}
+\crefname{lemma}{引理}{引理}
+\crefname{definition}{定义}{定义}

@@ -1,0 +1,45 @@
+% !TeX root = 论文.tex
+\subsubsection{模型建立}
+\FillIn{给出变量定义、目标和约束，解释从题设到数学表达式的关键步骤。}
+% 请用实际模型替换下方占位式。多行推导见 examples/公式.tex，自动分行见 examples/长公式.tex。
+\begin{equation}\label{eq:q1-model}
+  \text{\FillIn{核心数学表达式}}
+\end{equation}
+式~\eqref{eq:q1-model} 中，\FillIn{解释新符号和约束的现实含义。}
+
+% 多行推导，每行独立居中，整组一个编号。
+% \begin{centereq}[eq:q1-steps]
+%   y_i = f(x_i), \qquad e_i = y_i - \hat y_i, \\
+%   \symup{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^n e_i^2}.
+% \end{centereq}
+% 长式使用 balanceeq，在完整加项之间用 \EqBreak 标记可断处。
+% 不同模型所需公式数按推理需要确定，无须凑数。
+
+\subsubsection{模型求解}
+\FillIn{列明求解方法、关键步骤和终止条件。}参数见表~\ref{tab:参数1}，结果见表~\ref{tab:结果1}。
+
+\begin{table}[!htbp]
+  \caption{模型参数设置}\label{tab:参数1}
+  \begin{papertabular}
+    \toprule 参数 & 含义 & 取值 & 选取依据 \\
+    \midrule
+    \FillIn{符号} & \FillIn{定义} & \FillIn{数值} & \FillIn{来源}\\
+    \bottomrule
+  \end{papertabular}
+\end{table}
+\begin{table}[!htbp]
+  \caption{问题一的求解结果}\label{tab:结果1}
+  \begin{papertabular}
+    \toprule 指标 & 基准值 & 模型结果 & 单位 \\
+    \midrule
+    \FillIn{指标名} & \FillIn{数值} & \FillIn{数值} & \FillIn{单位}\\
+    \bottomrule
+  \end{papertabular}
+\end{table}
+
+\FillIn{解释关键结果和变化原因，回答问题一，指出仍有何种限制。}
+% 图片放到 figures/，引用时在 \caption 之后写 \label。
+% \begin{figure}[!htbp]
+%   \includegraphics[width=.82\linewidth]{result.pdf}
+%   \caption{问题一的结果}\label{fig:q1-result}
+% \end{figure}

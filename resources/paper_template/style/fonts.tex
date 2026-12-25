@@ -1,0 +1,49 @@
+% 这里分开设置西文、中文和数学字体。公式不跟随正文衬线字体。
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{%
+    \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{%
+      % 如果没有可用的系统西文字体，沿用 fontspec 默认的 Latin Modern Roman。
+      \IfFontExistsTF{texgyretermes-regular.otf}{%
+        \setmainfont[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,%
+          BoldItalicFont=texgyretermes-bolditalic.otf]{texgyretermes-regular.otf}}{}}}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont[BoldFont=lmmonolt10-bold.otf]{lmmono10-regular.otf}}
+
+% 中文字体均从模板目录加载。simsun.ttc 的第 0 个字体是宋体。
+% 只有宋体的正文强调使用模拟粗体。黑体的粗体请求仍使用原字形。
+\IfFileExists{xeCJK.sty}{%
+  \RequirePackage{xeCJK}
+  \setCJKmainfont[Path=fonts/,FontIndex=0,AutoFakeBold=1.5]{simsun.ttc}
+  \setCJKmonofont[Path=fonts/,FontIndex=0,AutoFakeBold=1.5]{simsun.ttc}
+  \setCJKsansfont[Path=fonts/,BoldFont=simhei.ttf]{simhei.ttf}
+  \setCJKfamilyfont{mcmkai}[Path=fonts/,BoldFont=simkai.ttf]{simkai.ttf}
+  \setCJKfamilyfont{mcmfang}[Path=fonts/,BoldFont=simfang.ttf]{simfang.ttf}
+  \newcommand{\heifont}{\sffamily\mdseries}
+  \providecommand{\songti}{\rmfamily}
+  \providecommand{\kaishu}{\CJKfamily{mcmkai}}
+  \providecommand{\fangsong}{\CJKfamily{mcmfang}}
+}{%
+  \input{style/basic-cjk.tex}}
+\providecommand{\heiti}{\heifont}
+\providecommand{\song}{\songti}
+\providecommand{\kai}{\kaishu}
+% 兼容原稿中常用的字号命令。正式样式直接以 bp 指定。
+\providecommand{\zihao}[1]{%
+  \ifcase\numexpr#1+8\relax
+  \or\or\fontsize{6.5bp}{9bp}\or\fontsize{9bp}{13bp}\or\fontsize{12bp}{18bp}%
+  \or\fontsize{15bp}{20bp}\or\fontsize{18bp}{24bp}\or\fontsize{24bp}{32bp}%
+  \or\fontsize{42bp}{54bp}\or\fontsize{26bp}{34bp}\or\fontsize{22bp}{29bp}%
+  \or\fontsize{16bp}{21bp}\or\fontsize{14bp}{18bp}\or\fontsize{10.5bp}{14bp}%
+  \or\fontsize{7.5bp}{10bp}\or\fontsize{5.5bp}{8bp}\or\fontsize{5bp}{7bp}%
+  \else\ClassError{format}{Unsupported size #1}{Use fontsize instead}\fi\selectfont}
+
+% 数学模式中的字母、数字、算符、希腊字母与数学字母表统一来自 OpenType 数学字体。
+\setmathfont{latinmodern-math.otf}
+\unimathsetup{mathrm=sym,mathit=sym,mathbf=sym,mathsf=sym,mathtt=sym}
+\setoperatorfont\symup
+\providecommand{\bm}[1]{\symbfit{#1}}
+\newcommand{\vect}[1]{\symbfit{#1}}
+\newcommand{\matr}[1]{\symbfup{#1}}
+\newcommand{\dif}{\mathop{}\!\symup{d}}
+% 右侧自动编号与 \eqref 的圆括号、数字也使用数学字形。
+\newfontfamily\mcm@tagfont{latinmodern-math.otf}
+\renewcommand{\tagform@}[1]{\maketag@@@{\mcm@tagfont(\ignorespaces#1\unskip\@@italiccorr)}}

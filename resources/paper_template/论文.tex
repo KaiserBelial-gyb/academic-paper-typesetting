@@ -1,0 +1,25 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 正式写作入口。用 XeLaTeX 编译两至三遍，另见 README.md。
+\documentclass[withoutpreface,bwprint]{format}
+
+\title{论文题目}    % 只需改这里，首页与 PDF 属性同步更新。
+\ShowTOCtrue        % 改为 \ShowTOCfalse 则隐藏目录，从摘要页起连续编号。
+
+\begin{document}
+\PaperFront{0.摘要.tex}
+\input{1.引言.tex}
+\input{2.总体分析.tex}
+\input{3.模型假设.tex}
+\input{4.符号说明.tex}
+\input{5.模型的建立与求解.tex}
+\input{6.模型检验.tex}
+\input{7.模型评价.tex}
+\input{8.模型改进推广.tex}
+
+% 参考文献默认接排。若有要求另起一页，可将以下两行换成 \clearpage。
+\FloatBarrier
+\Needspace{3.5\baselineskip}
+\input{9.参考文献.tex}
+\input{10.附录.tex}
+\end{document}

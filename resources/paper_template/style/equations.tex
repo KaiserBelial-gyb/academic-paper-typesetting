@@ -1,0 +1,70 @@
+% ---- 方案一。手动排好每行的内容，每行居中，共用右侧一个编号。----
+\NewDocumentEnvironment{centereq}{o +b}
+  {\begin{equation}\IfValueT{#1}{\label{#1}}%
+     \begin{gathered}#2\end{gathered}%
+   \end{equation}}{}
+
+\NewDocumentEnvironment{centereq*}{+b}
+  {\[\begin{gathered}#1\end{gathered}\]}{}
+
+% ---- 方案二。在指定候选点之间，按公式实际宽度均衡分行。----
+% 行宽上限可自行调整。0.82 表示最多使用当前行宽的 82%，给右侧编号和两边留白预留空间。
+% 每个片段须能单独排版。不要在分数、成对的 \left 和 \right、矩阵或求和上下标中间断开。
+% 行首的加减号可写成 {}+ 或 {}-。不要在自动环境内放标签、手动换行或计数器操作。
+\newcommand{\FormulaWidth}{.82\linewidth}
+\ExplSyntaxOn
+\seq_new:N  \l_mm_terms_seq
+\prop_new:N \l_mm_cost_prop
+\prop_new:N \l_mm_rows_prop
+\dim_new:N  \l_mm_limit_dim
+\box_new:N  \l_mm_measure_box
+\tl_new:N   \l_mm_line_tl
+\tl_new:N   \l_mm_plan_tl
+\fp_new:N   \l_mm_best_fp
+\fp_new:N   \l_mm_test_fp
+\cs_generate_variant:Nn \prop_item:Nn { Ne }
+% 在前 #1 个片段的所有末行起点中，优先行数少，其次各行宽度尽量接近。
+\cs_new_protected:Npn \mm_consider:n #1 {
+  \tl_clear:N \l_mm_line_tl
+  \fp_set:Nn \l_mm_best_fp { inf }
+  \int_step_inline:nnnn {#1} {-1} {1} {
+    \tl_put_left:Nx \l_mm_line_tl { \seq_item:Nn \l_mm_terms_seq {##1} }
+    \hbox_set:Nn \l_mm_measure_box { $\displaystyle \tl_use:N \l_mm_line_tl$ }
+    \dim_compare:nNnT {\box_wd:N \l_mm_measure_box} > {\l_mm_limit_dim} {
+      \int_compare:nNnT {##1} = {#1} {
+        \PackageWarning{balanceeq}{Term~#1~too~wide.~Add~a~break~or~define~an~intermediate~quantity} }
+    }
+    \bool_lazy_or:nnT
+      { \dim_compare_p:n { \box_wd:N \l_mm_measure_box <= \l_mm_limit_dim } }
+      { \int_compare_p:n {##1 = #1} } {
+      \fp_set:Nn \l_mm_test_fp {
+        \prop_item:Ne \l_mm_cost_prop {\int_eval:n{##1-1}}
+        + 1 + (\dim_to_fp:n{\box_wd:N \l_mm_measure_box} /
+          \dim_to_fp:n{\l_mm_limit_dim})^2 / (1+\seq_count:N \l_mm_terms_seq) }
+      \fp_compare:nNnT {\l_mm_test_fp} < {\l_mm_best_fp} {
+        \fp_set_eq:NN \l_mm_best_fp \l_mm_test_fp
+        \tl_set:Nx \l_mm_plan_tl {
+          \prop_item:Ne \l_mm_rows_prop {\int_eval:n{##1-1}}
+          \int_compare:nNnT {##1} > {1} {\exp_not:N \\}
+          \exp_not:V \l_mm_line_tl }
+      }
+    }
+  }
+  \prop_put:Nnx \l_mm_cost_prop {#1}{\fp_use:N \l_mm_best_fp}
+  \prop_put:NnV \l_mm_rows_prop {#1}\l_mm_plan_tl
+}
+\cs_new_protected:Npn \mm_balance:n #1 {
+  \dim_set:Nn \l_mm_limit_dim { \FormulaWidth }
+  \seq_set_split:Nnn \l_mm_terms_seq { \EqBreak } {#1}
+  \prop_clear:N \l_mm_cost_prop
+  \prop_clear:N \l_mm_rows_prop
+  \prop_put:Nnn \l_mm_cost_prop {0}{0}
+  \prop_put:Nnn \l_mm_rows_prop {0}{}
+  \int_step_function:nN {\seq_count:N \l_mm_terms_seq} \mm_consider:n
+  \begin{gathered}\tl_use:N \l_mm_plan_tl\end{gathered}
+}
+\NewDocumentEnvironment{balanceeq}{o +b}
+  {\begin{equation}\IfValueT{#1}{\label{#1}}\mm_balance:n{#2}\end{equation}}{}
+\NewDocumentEnvironment{balanceeq*}{+b}
+  {\[\mm_balance:n{#1}\]}{}
+\ExplSyntaxOff

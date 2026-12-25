@@ -1,0 +1,84 @@
+% 1 bp = 1/72 英寸。只设置一次基线距，不叠加行距倍数。
+\linespread{1}
+\newcommand{\bodysetup}{%
+  \fontsize{12bp}{18bp}\selectfont
+  \setlength{\abovedisplayskip}{6bp}%
+  \setlength{\belowdisplayskip}{6bp}%
+  \setlength{\abovedisplayshortskip}{6bp}%
+  \setlength{\belowdisplayshortskip}{6bp}%
+  \setlength{\jot}{4bp}}
+\NewCommandCopy{\originalnormalsize}{\normalsize}
+\renewcommand{\normalsize}{\originalnormalsize\bodysetup}
+\normalsize
+\AtBeginDocument{\normalsize\setlength{\parindent}{24bp}\setlength{\parskip}{0pt}}
+\newcommand{\smalltext}{\fontsize{10.5bp}{14bp}\selectfont}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\def\ps@plain{%
+  \let\@mkboth\@gobbletwo
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfil\normalfont\smalltext\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\pagestyle{plain}
+
+% 题名、摘要与关键词
+\newcommand{\mcm@printtitle}{%
+  \par\begingroup\centering\heifont\fontsize{16bp}{21bp}\selectfont
+    \@title\par\endgroup\nobreak\vspace{12bp}}
+\renewcommand{\abstractname}{摘\hspace{1em}要}
+\renewcommand{\contentsname}{目\hspace{1em}录}
+\renewenvironment{abstract}{%
+  \par\begingroup\centering\heifont\fontsize{14bp}{18bp}\selectfont
+    \abstractname\par\endgroup\nobreak\vspace{6bp}\normalsize
+  \ignorespaces}{\par}
+\newcommand{\keywords}[1]{\par\addvspace{6bp}\noindent\textbf{关键词}\quad #1\par}
+
+% 一级标题用中文序数，二、三级使用阿拉伯数字。
+\newcommand{\mcm@cnnum}[1]{\ifcase#1零\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\or 十一\or 十二\or 十三\or 十四\or 十五\or 十六\or 十七\or 十八\or 十九\or 二十\else\number#1\fi}
+\renewcommand{\thesection}{\mcm@cnnum{\value{section}}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\setcounter{secnumdepth}{3}
+\titleformat{\section}[block]
+  {\centering\heifont\fontsize{14bp}{18bp}\selectfont}{\thesection、}{0pt}{}
+\titleformat{\subsection}[block]
+  {\raggedright\heifont\fontsize{12bp}{16bp}\selectfont}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}[block]
+  {\raggedright\heifont\fontsize{12bp}{16bp}\selectfont}{\thesubsubsection}{.65em}{}
+\titlespacing{\section}{0pt}{12bp}{6bp}
+\titlespacing{\subsection}{0pt}{9bp}{6bp}
+\titlespacing{\subsubsection}{0pt}{6bp}{3bp}
+
+% 目录最多三级。不把“目录”本身放进目录。
+\setcounter{tocdepth}{3}
+\titlecontents{section}[0pt]{\addvspace{3bp}\heifont}
+  {\thecontentslabel、}{}{\hspace{.6em}\titlerule*[5pt]{.}\contentspage}
+\titlecontents{subsection}[2em]{}{\thecontentslabel\quad}{}
+  {\hspace{.6em}\titlerule*[5pt]{.}\contentspage}
+\titlecontents{subsubsection}[4em]{}{\thecontentslabel\quad}{}
+  {\hspace{.6em}\titlerule*[5pt]{.}\contentspage}
+
+% 参考文献保留 thebibliography 的自动编号和悬挂缩进。
+\patchcmd{\thebibliography}{\section*{\refname}}%
+  {\phantomsection\addcontentsline{toc}{section}{\refname}\section*{\refname}}%
+  {}{\ClassWarning{format}{Please check bibliography heading}}
+\apptocmd{\thebibliography}
+  {\smalltext\setlength{\itemsep}{3bp}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}}{}{}
+% 只改变文内引文的显示方式，保留原有方括号、页码、链接与文末编号。
+\let\mcm@cite\@cite
+\renewcommand{\@cite}[2]{\textsuperscript{\mcm@cite{#1}{#2}}}
+\newcommand{\upcite}{\cite}
+\newcommand{\supercite}{\cite}
+
+% 附录独立图表序号。PDF 内部锚点也分开，避免“附表1”跳回正文“表1”。
+\newcommand{\PaperAppendix}{%
+  \clearpage
+  \phantomsection\addcontentsline{toc}{section}{附录}\section*{附\hspace{1em}录}
+  \setcounter{table}{0}\setcounter{figure}{0}%
+  \renewcommand{\theHtable}{appendix.\arabic{table}}%
+  \renewcommand{\theHfigure}{appendix.\arabic{figure}}%
+  \captionsetup*[table]{name=附表,labelformat=appendixlabel}%
+  \captionsetup*[figure]{name=附图,labelformat=appendixlabel}}

@@ -1,0 +1,24 @@
+% 仅在缺少 xeCJK 时启用。XeTeX 原生断行用于精简安装的中文预览。
+\typeout{MODEL: Native XeTeX CJK fallback; xeCJK recommended.}
+\newfontfamily\zhSong[Path=fonts/,FontIndex=0,BoldFont=simsun.ttc,BoldFeatures={FakeBold=1.5}]{simsun.ttc}
+\newfontfamily\zhHei[Path=fonts/,BoldFont=simhei.ttf]{simhei.ttf}
+\newfontfamily\zhKai[Path=fonts/,BoldFont=simkai.ttf]{simkai.ttf}
+\newfontfamily\zhFang[Path=fonts/,BoldFont=simfang.ttf]{simfang.ttf}
+\let\zhbody\zhSong
+\newcommand{\heifont}{\sffamily\mdseries\let\zhbody\zhHei}
+\newcommand{\songti}{\rmfamily\let\zhbody\zhSong}
+\newcommand{\kaishu}{\let\zhbody\zhKai}
+\newcommand{\fangsong}{\let\zhbody\zhFang}
+\newXeTeXintercharclass\hanclass
+\newcount\hancode
+\newcommand{\hanrange}[2]{\hancode="#1\relax
+    \loop\XeTeXcharclass\hancode=\hanclass\relax
+    \ifnum\hancode<"#2\relax\advance\hancode by 1\repeat}
+\hanrange{3400}{9FFF}\hanrange{3000}{303F}\hanrange{FF00}{FFEF}\hanrange{2010}{2027}
+\XeTeXinterchartokenstate=1
+\XeTeXinterchartoks 0 \hanclass={\begingroup\zhbody}
+\XeTeXinterchartoks 4095 \hanclass={\begingroup\zhbody}
+\XeTeXinterchartoks \hanclass 0={\endgroup}
+\XeTeXinterchartoks \hanclass 4095={\endgroup}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .08em

@@ -1,0 +1,36 @@
+% !TeX root = 论文.tex
+\section{模型检验与分析}
+\subsection{误差分析}
+% 以下表格适用于回归任务。优化模型可改写为可行性、最优性或基准对照检验。
+\FillIn{说明检验样本、评价依据及主要误差来源。}检验结果见表~\ref{tab:error}。
+
+\begin{table}[!htbp]
+  \caption{模型误差分析结果}\label{tab:error}
+  \begin{papertabular}
+    \toprule 指标 & 训练集 & 测试集 & 含义 \\
+    \midrule
+    \(R^2\)            & \FillIn{数值} & \FillIn{数值} & 决定系数 \\
+    \(\symup{RMSE}\)   & \FillIn{数值} & \FillIn{数值} & 均方根误差 \\
+    \(\symup{MAE}\)    & \FillIn{数值} & \FillIn{数值} & 平均绝对误差 \\
+    \(\symup{MAPE}\)（\%） & \FillIn{数值} & \FillIn{数值} & 平均绝对百分比误差 \\
+    \bottomrule
+  \end{papertabular}
+\end{table}
+
+% 表后解释误差来源。实际值含零时，说明百分比误差的处理方法。
+
+\subsection{灵敏度分析}
+\FillIn{给出扰动范围、敏感参数和结论成立的条件。}对比见表~\ref{tab:sensitivity}。
+
+\begin{table}[!htbp]
+  \caption{关键参数的灵敏度分析}\label{tab:sensitivity}
+  \begin{papertabular}
+    \toprule 参数 & 扰动幅度 & 输出变化 & 结论是否改变 \\
+    \midrule
+    \FillIn{参数名} & \FillIn{幅度} & \FillIn{变化量} & \FillIn{判断}\\
+    \bottomrule
+  \end{papertabular}
+\end{table}
+
+% 表后说明其余变量是否固定，并解释扰动影响。
+\FloatBarrier
