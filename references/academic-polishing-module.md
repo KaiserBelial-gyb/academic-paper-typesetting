@@ -2,7 +2,7 @@
 
 > **Module ID**: `academic-polishing` (可选子模块：学术润色与去 AI 表达)
 > **Scope**: Optional, user-selectable editing pass for academic papers, mathematical modeling reports, theses, rebuttals, and funding proposals (Chinese & English).
-> **Attribution**: Adapted from [**AIScientists-Dev/academic-humanizer**](https://github.com/AIScientists-Dev/academic-humanizer) (MIT License, created by [Jie Ding / JieGroup](https://github.com/JieGroup)), which itself builds on [blader/humanizer](https://github.com/blader/humanizer) (MIT) and [koaeraser/ARMS](https://github.com/koaeraser/ARMS).
+> **Attribution**: Adapted from [**AIScientists-Dev/academic-humanizer**](https://github.com/AIScientists-Dev/academic-humanizer) (`v0.3.3`, MIT License, created by [Jie Ding / JieGroup](https://github.com/JieGroup)), which itself builds on [blader/humanizer](https://github.com/blader/humanizer) (MIT) and [koaeraser/ARMS](https://github.com/koaeraser/ARMS).
 
 ---
 
