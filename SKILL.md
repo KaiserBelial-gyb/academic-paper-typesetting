@@ -4,9 +4,10 @@ description: >-
   End-to-end Chinese academic paper, mathematical modeling, course design, and
   lab report typesetting workflow built on Paper Template (XeLaTeX + bundled
   SimSun/SimHei/SimKai/SimFang fonts), publication-grade vector Matplotlib
-  charting, cover/division-page PDF post-processing, and native editable .docx
-  export. Use when the user asks to typeset, polish, visualize, compile, merge
-  covers, add a team division page, or export a clean PDF or Word (.docx)
+  charting, optional academic prose polishing (de-AI / evidence-bound editing),
+  cover/division-page PDF post-processing, and native editable .docx export.
+  Use when the user asks to typeset, polish, de-AI-edit, visualize, compile,
+  merge covers, add a team division page, or export a clean PDF or Word (.docx)
   academic paper or report.
 ---
 
@@ -27,7 +28,9 @@ This skill packages a complete, repeatable pipeline for producing publication-gr
 - **Detailed References** (read on demand):
   - [references/template-manual.md](./references/template-manual.md) — Paper Template macros, equation environments (`centereq`/`balanceeq`), and chapter conventions.
   - [references/visualization-guide.md](./references/visualization-guide.md) — Publication chart standards and non-repetitive chart selection matrix.
-  - [references/cover-and-postprocess.md](./references/cover-and-postprocess.md) — Preserving exact school cover fonts, PDF merging, and native `.docx` post-processing rules.
+  - [references/cover-and-postprocess.md](./references/cover-and-postprocess.md) — Preserving exact cover fonts, PDF merging, and native `.docx` post-processing rules.
+- **Optional User-Selectable Sub-Modules** (load only when requested or opted in):
+  - **`academic-polishing`** ([references/academic-polishing-module.md](./references/academic-polishing-module.md) + [examples/polishing-before-after.md](./examples/polishing-before-after.md)) — Six-layer academic prose polishing & de-AI editing pass (EN & ZH papers, reports, and grant proposals). Strips AI tells and enforces claim↔evidence rigor without altering any number, equation, or citation. Adapted from [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) (MIT).
 
 ---
 
@@ -38,7 +41,8 @@ Before editing, lock down user preferences (only ask if unspecified and ambiguou
 1. **Document type**: Mathematical modeling / course paper (`paper`/`course`, with Chinese references) vs. lab report (`lab`, typically no references and target-language-only code in Appendix).
 2. **Structure toggles**: TOC on (`\ShowTOCtrue`) or off (`\ShowTOCfalse`), target body length (e.g., ~15–20 pages), cover file provided or omitted, team division page needed or not.
 3. **Delivery formats**: PDF only, native `.docx` only, or **both PDF + `.docx`**.
-4. **Hard aesthetic rules (default unless user overrides)**:
+4. **Optional sub-module toggle (`academic-polishing`)**: Ask or check whether the user wants to enable the optional **`academic-polishing`** pass (academic de-AI polishing & claim↔evidence audit; off by default unless requested).
+5. **Hard aesthetic rules (default unless user overrides)**:
    - **No AI tool declaration** unless explicitly requested.
    - **No generic TikZ/box flowcharts** (neither overall nor per-problem); rely on crisp prose, equations, tables, and real data figures.
    - **Pure black pre-appendix typography** (`bwprint` + `hidelinks`): all text, headings, TOC, citations, and axis labels before the Appendix are pure `#000000`; only Appendix source code retains PyCharm Light syntax highlighting.
@@ -72,6 +76,12 @@ Rules for every figure:
 - Replace **every** `\FillIn{...}` placeholder and `TODO` skeleton; never leave template dummy values.
 - Put real solving code in `code/` and include via `\lstinputlisting[style=pythoncode,caption={...}]{code/...}` (for Java/Matlab/C++, switch `style=appendixcode,language=Java` etc., and never leak Python plotting code into a Java-only lab report Appendix).
 - Keep numbers across Abstract, Body, Tables, Figures, and Conclusions 100% consistent.
+
+### Optional Step 4.5 — Academic Prose Polishing (`academic-polishing` Sub-Module)
+Run this step **only when the user enables or requests** academic polishing / 润色 / 去 AI 味 / 表达优化:
+1. Read [references/academic-polishing-module.md](./references/academic-polishing-module.md) (and [examples/polishing-before-after.md](./examples/polishing-before-after.md) if helpful).
+2. Follow its 4-step **Read → Audit → Rewrite → Report** loop across Layers 1–5 (plus Layer 6 for funding proposals).
+3. Strictly preserve every number, equation, LaTeX macro (`\label`, `\ref`, `\eqref`, `\cite`), and table value; deliver a brief change log confirming zero factual or numerical changes.
 
 ### Step 5 — Compile, Audit & Visually Inspect Pages
 Run the automated build and audit script:

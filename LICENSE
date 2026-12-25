@@ -21,6 +21,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
+Upstream Attribution (MIT License):
+The optional `academic-polishing` sub-module (`references/academic-polishing-module.md`
+and `examples/polishing-before-after.md`) is adapted from `academic-humanizer`
+(https://github.com/AIScientists-Dev/academic-humanizer), Copyright (c) 2026
+AIScientists-Dev (created by Jie Ding / JieGroup), licensed under the MIT License,
+which itself builds on `blader/humanizer` (https://github.com/blader/humanizer, MIT)
+and adopts standards from `koaeraser/ARMS` (https://github.com/koaeraser/ARMS).
+
+---
 Third-Party Font Notice:
 Font files bundled under `resources/paper_template/fonts/` are provided solely
 for personal and academic typesetting convenience and remain the property of

@@ -14,6 +14,7 @@
 - **出版级学术矢量绘图库（`scripts/pub_plot_kit.py`）**：一键配置 `Times New Roman` + 宋体双语零警告混排、纯黑 `#000000` 坐标轴、无底框自然图例、色盲友好学术配色，输出纯矢量 PDF + 预览 PNG，拒绝雷同单调图表与装饰性流程图。
 - **自动编译与版面体检（`scripts/build_and_audit.py`）**：自动调用 XeLaTeX 多遍编译、执行源码与日志检查（报错、超宽、缺字、占位符残留）、自动检测疑似大面积空白页并渲染巡检图。
 - **原生规整 Word（`.docx`）导出（`scripts/export_docx.py`）**：直接从 `论文.tex` 或 `.md` 导出可编辑 `.docx`——原生 Word 可编辑 OMML 数学公式、严格学术三线表（顶/底 `1.5pt`、表头下 `0.75pt`、跨页重复表头）、中英文字体分离、纯黑正文与链接、300 DPI 高清插图、居中原生页码以及 PyCharm Light 彩色代码附录。
+- **可选子模块：`academic-polishing`（学术润色与去 AI 表达）**：用户可按需开启的六层学术文本精修模块（支持中英文论文、建模报告与基金申请书），去除套话、空洞修饰与过度断言，严格绑定“论断 ↔ 数据/图表/文献证据”，同时绝不改动任何数值、公式或引用编号。
 - **封面无损对齐合并 & 独立分工页插页（`scripts/cover_and_merge.py`）**：支持解析原封面 PDF 真实字体与校徽（绝不擅自改字体）、无损合并封面与正文、以及在论文中间插入《成员分工说明》并自动顺延后续页脚页码。
 
 ---
@@ -72,6 +73,9 @@ git clone https://github.com/KaiserBelial-gyb/academic-paper-typesetting.git
 ### 4. 直接把 Markdown / LaTeX 导出为规整 `.docx`
 > 请使用 `academic-paper-typesetting` skill 的 `export_docx.py`，把这篇文档原生导出为格式规整的 `.docx`（带三线表、可编辑公式、中英文字体规范与页码）。
 
+### 5. 开启可选子模块 `academic-polishing`（学术润色去 AI 味）
+> 请使用 `academic-paper-typesetting` skill，并启用其中的 **`academic-polishing`** 可选子模块，对我的论文草稿进行学术润色与证据绑定审校（保留全部数值、公式与文献引用不变），再完成排版导出 PDF 和 `.docx`。
+
 ---
 
 ## 命令行直接使用示例
@@ -101,11 +105,15 @@ academic-paper-typesetting/
 ├── SKILL.md                             # Agent 核心执行规范（入口）
 ├── README.md                            # 项目主页与使用说明
 ├── README_小白使用指南.md                # 零基础离线阅读指南
-├── LICENSE                              # MIT 开源协议与字体声明
-├── references/                          # 按需加载的深度参考手册
+├── CONTRIBUTING.md                      # 贡献者、原作者致谢与贡献指南
+├── LICENSE                              # MIT 开源协议、上游致谢与字体声明
+├── references/                          # 按需加载的深度参考手册与可选子模块
 │   ├── template-manual.md               # 论文模板宏命令与格式规范
 │   ├── visualization-guide.md           # 出版级矢量图表规范与防雷同图谱
-│   └── cover-and-postprocess.md         # 封面原字体还原、插页与 Word 导出细节
+│   ├── cover-and-postprocess.md         # 封面原字体还原、插页与 Word 导出细节
+│   └── academic-polishing-module.md     # [可选子模块] 学术润色与去 AI 表达（六层规范）
+├── examples/                            # 配套示例
+│   └── polishing-before-after.md        # [可选子模块] 中英文学术论文与基金申请润色前后对照
 ├── scripts/                             # 一键自动化 Python 工具集
 │   ├── init_paper.py                    # 一键初始化论文模板目录
 │   ├── pub_plot_kit.py                  # 出版级矢量绘图样式库
@@ -122,6 +130,17 @@ academic-paper-typesetting/
 ## 交流社区
 
 欢迎大家加入 QQ 群：**`306324521`**，交流论文排版、数学建模可视化、模板定制与使用问题反馈。
+
+---
+
+## Contributors & Acknowledgments（贡献者与致谢）
+
+- **项目维护者**：[@KaiserBelial-gyb](https://github.com/KaiserBelial-gyb) — 负责 `academic-paper-typesetting` 整体架构设计、离线论文模板集成、出版级矢量绘图库、封面/分工页后处理与原生 `.docx` 导出引擎开发。
+- **可选子模块 `academic-polishing` 原作者参考与致谢**：
+  - 本项目的可选子模块 `academic-polishing`（[references/academic-polishing-module.md](references/academic-polishing-module.md) 与 [examples/polishing-before-after.md](examples/polishing-before-after.md)）核心参考并改编自 [**AIScientists-Dev/academic-humanizer**](https://github.com/AIScientists-Dev/academic-humanizer)（MIT License），原作者为 [**Jie Ding (`JieGroup`)**](https://github.com/JieGroup)（[jding.org](https://jding.org)）。特此向原作者致谢，并完整保留其 MIT 许可声明。
+  - 同时致敬 `academic-humanizer` 所基于的上游开源工作：[**blader/humanizer**](https://github.com/blader/humanizer)（MIT License）与 [**koaeraser/ARMS**](https://github.com/koaeraser/ARMS)。
+
+欢迎通过 Issue 或 Pull Request 共同完善本项目！
 
 ---
 

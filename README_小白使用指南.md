@@ -8,6 +8,7 @@
 - 内置 **编译体检与空白页自动巡检脚本**（自动检查报错、超宽、缺字、占位符残留与大面积空白页，并生成预览图供 AI 肉眼校对）。
 - 内置 **封面无损对齐合并 & 成员分工页自动插页改页码工具**（严格保留学校原封面字体不变）。
 - 内置 **原生规整 `.docx` 导出工具**（直接从 `论文.tex` 或 `.md` 导出可编辑 Word 文档：原生 Word 可编辑公式、严格三线表、中英文字体分离、300 DPI 高清插图、正文纯黑、附录代码 PyCharm 语法高亮）。
+- 内置 **可选子模块 `academic-polishing`（学术润色与去 AI 表达）**（参考并改编自开源项目 [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer)，按需开启，去除套话与过度断言、严格保留全部数值公式与引用）。
 
 ---
 
@@ -59,6 +60,9 @@
 ### 场景 4：把现有 Markdown 或 LaTeX 论文直接转成规整的 `.docx`
 > 请使用 `academic-paper-typesetting` skill 的 `export_docx.py`，把这篇文档原生导出为格式规整的 `.docx`（带三线表、可编辑公式、中英文字体规范和页码）。
 
+### 场景 5：按需启用学术润色去 AI 味子模块（`academic-polishing`）
+> 请使用 `academic-paper-typesetting` skill，并启用其中的 `academic-polishing` 可选子模块，帮我给这篇论文做一次学术去 AI 表达与证据绑定润色（绝不改动数值、公式和文献编号），然后排版输出 PDF 和 `.docx`。
+
 ---
 
 ## 四、目录结构一览
@@ -67,10 +71,13 @@
 academic-paper-typesetting/
 ├── SKILL.md                             # Agent 核心执行规范（入口）
 ├── README_小白使用指南.md                # 给人看的零基础安装与提示词指南
-├── references/                          # 按需加载的深度参考手册
-│   ├── template-manual.md               # 论文模板 宏命令与格式规范
+├── references/                          # 按需加载的深度参考手册与可选子模块
+│   ├── template-manual.md               # 论文模板宏命令与格式规范
 │   ├── visualization-guide.md           # 出版级矢量图表规范与防雷同图谱
-│   └── cover-and-postprocess.md         # 封面原字体还原、插页与 Word 导出细节
+│   ├── cover-and-postprocess.md         # 封面原字体还原、插页与 Word 导出细节
+│   └── academic-polishing-module.md     # [可选子模块] 学术润色与去 AI 表达（参考 AIScientists-Dev/academic-humanizer）
+├── examples/
+│   └── polishing-before-after.md        # [可选子模块] 中英文学术润色前后对照示例
 ├── scripts/                             # 一键自动化 Python 工具集
 │   ├── init_paper.py                    # 一键初始化论文模板目录
 │   ├── pub_plot_kit.py                  # 出版级矢量绘图样式库
